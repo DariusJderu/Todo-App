@@ -1,0 +1,53 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card">
+
+    <div class="card-header">
+      Editeaza todo-ul!
+    </div>
+
+    <div class="card-body">
+      <form id="editTodoForm">
+
+        <div class="form-group">
+          <label>Titlu</label>
+          <input type="text" class="form-control" name="title" value="{{ todo.title }}" required>
+        </div>
+
+        <div class="form-group">
+          <label>Descriere</label>
+          <textarea name="description" class="form-control" rows="3" required>{{ todo.description }}</textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>Prioritate</label>
+          <select name="priority" class="form-control">
+            <option {% if todo.priority == 1 %} selected="selected" {% endif %} >1</option>
+            <option {% if todo.priority == 1 %} selected="selected" {% endif %} >2</option>
+            <option {% if todo.priority == 1 %} selected="selected" {% endif %} >3</option>
+            <option {% if todo.priority == 1 %} selected="selected" {% endif %} >4</option>
+            <option {% if todo.priority == 1 %} selected="selected" {% endif %} >5</option>
+          </select>
+        </div>
+
+        <div class="form-group form-check">
+          <input type="checkbox" class="form-check-input" name="complete" {% if todo.complete %} checked {% endif %}>
+          <label class="form-check-label">Completat</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Editeaza todo
+        </button>
+
+        <button id="deleteButton" type="button" class="btn btn-danger">Sterge</button>
+
+        <a href="/todos/todo-page" class="btn btn-success">Inapoi</a>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

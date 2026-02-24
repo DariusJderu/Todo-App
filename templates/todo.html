@@ -1,0 +1,73 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-5">
+
+  <div class="card text-center">
+
+    <div class="card-header">
+      Todo-urile tale!
+    </div>
+
+    <div class="card-body">
+
+      <h5 class="card-title">
+        Lista todo-urilor tale!
+      </h5>
+
+      <p class="card-text">
+        Informatii despre lucruri care trebuie completate
+      </p>
+
+      <table class="table table-hover">
+
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Info</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          {% for todo in todos %}
+          {% if todo.complete == False %}
+
+          <tr class="pointer">
+            <td>{{ loop.index }}</td>
+            <td>{{ todo.title }}</td>
+            <td>
+              <button onclick="window.location.href='edit-todo-page/{{ todo.id}}'" type="button" class="btn btn-info">
+                Editeaza
+              </button>
+            </td>
+          </tr>
+
+          {% else %}
+
+           <tr class="pointer alter alert-success">
+            <td>{{ loop.index }}</td>
+            <td class="strike-through-td">{{ todo.title }}</td>
+            <td>
+              <button onclick="window.location.href='edit-todo-page/{{ todo.id}}'" type="button" class="btn btn-info">
+                Editeaza
+              </button>
+            </td>
+          </tr>
+
+          {% endif %}
+          {% endfor %}
+
+        </tbody>
+
+      </table>
+
+      <a href="add-todo-page" class="btn btn-primary">Adauga un nou todo!</a>
+
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
